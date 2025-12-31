@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Siya ❤️</title>
+<style>
+body { margin: 0; background: black; height: 100vh; overflow: hidden; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: white; }
+#video-screen{position:absolute;inset:0;background:black;z-index:10;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.slide{position:absolute;inset:0;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform:scale(1)}
+.show{opacity:.7;animation:zoom 6s infinite alternate}
+@keyframes zoom{to{transform:scale(1.15)}}
+.caption{z-index:20;font-size:22px;text-align:center;text-shadow:2px 2px 4px #000;font-weight:700;padding:20px;position:absolute;bottom:18%}
+#main-gift{display:none;position:absolute;inset:0;background:linear-gradient(135deg,#2e0212,#570a26);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card{background:rgba(255,255,255,.15);padding:24px;border-radius:18px;width:min(92%,420px);text-align:center;border:1px solid rgba(255,255,255,.3);box-shadow:0 0 20px rgba(255,0,100,.45)}
+button{background:#ff004f;color:#fff;border:none;padding:12px 28px;border-radius:28px;font-size:17px;margin-top:14px;cursor:pointer;box-shadow:0 0 10px #ff004f;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+input{padding:10px;width:80%;border-radius:10px;border:none;text-align:center;margin-top:10px}
+.photos-row img{width:86px;height:86px;border-radius:50%;border:3px solid #fff;margin:6px;object-fit:cover}
+.small{opacity:.85;font-size:13px}
+</style>
+</head>
+<body>
+
+<div id="video-screen">
+  <img src="siya.jpg" class="slide" id="img1">
+  <img src="me.jpg" class="slide" id="img2">
+  <img src="siya.jpg" class="slide" id="img3">
+  <div class="caption" id="cap">For You Siya ❤️<br><span class="small">Tap Play</span></div>
+  <button id="start" onclick="playMovie()">Play Movie 🎬</button>
+</div>
+
+<div id="main-gift">
+  <div id="quiz" class="card">
+    <h2>Pehla Sawal ❤️</h2>
+    <p>Hum kab se saath hain?</p>
+    <button onclick="alert('No! 😜')" style="background:#444;animation:none">1 Month</button>
+    <button onclick="alert('Galat! 😉')" style="background:#444;animation:none">6 Months</button>
+    <button onclick="showBday()">1 Year ❤️</button>
+  </div>
+
+  <div id="bday" class="card" style="display:none">
+    <h2>Password 🔒</h2>
+    <p>Mera Birthday kab hota hai?</p>
+    <input id="bdayIn" placeholder="24 nov">
+    <button onclick="check()">Unlock</button>
+  </div>
+
+  <div id="final" class="card" style="display:none">
+    <h2>Meri Jaan Siya ✨</h2>
+    <div class="photos-row">
+      <img src="siya.jpg"><img src="me.jpg"><img src="siya.jpg">
+    </div>
+    <p id="msg" class="small" style="margin-top:10px;min-height:80px"></p>
+    <button onclick="alert('I Love You! 💍')">Forever Yours ❤️</button>
+  </div>
+</div>
+
+<script>
+const slides=['img1','img2','img3'];
+const lines=['Siya… tum meri life ho ❤️','Har pal mujhe tumhara khayal rehta hai…','Ye naya saal sirf tumhare naam ✨','I Love You So Much!'];
+let i=0, timer=null;
+function playMovie(){document.getElementById('start').style.display='none';run();timer=setInterval(run,3500);setTimeout(()=>{clearInterval(timer);document.getElementById('video-screen').style.display='none';document.getElementById('main-gift').style.display='flex';},15000);}
+function run(){slides.forEach(id=>document.getElementById(id).classList.remove('show'));document.getElementById(slides[i%3]).classList.add('show');document.getElementById('cap').innerHTML=lines[i%4];i++;}
+function showBday(){quiz.style.display='none';bday.style.display='block';}
+function check(){const v=bdayIn.value.toLowerCase();if(v.includes('24 nov')||v==='24/11'){bday.style.display='none';final.style.display='block';type();}else alert('Aise kaise bhul gayi? 🥺');}
+const text="Siya… tum meri life ki pehli ladki ho jo poora saal mere saath khadi rahi. Jaise ye saal guzra, waise hi har aane wala saal bhi sirf tumhare saath guzarna hai. Happy New Year Jaan ❤️";
+let k=0;function type(){if(k<text.length){msg.innerHTML+=text.charAt(k++);setTimeout(type,40);}}
+</script>
+</body>
+</html>
